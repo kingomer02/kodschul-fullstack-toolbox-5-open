@@ -10,7 +10,7 @@ mv frontend frontend-static-backup
 ## Aufgabe 2: Vite-Projekt einrichten
 
 ```bash
-npm create vite@latest frontend -- --template react-ts
+npm create vite@latest frontend -- --template react-ts --eslint --no-immediate --no-interactive
 cd frontend
 npm install
 npm install bootstrap

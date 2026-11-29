@@ -29,7 +29,7 @@ CSS-Regeln sind unabhängig davon gültig, ob das HTML statisch oder von React e
 ## Vite-Projekt einrichten
 
 ```bash
-npm create vite@latest frontend -- --template react-ts
+npm create vite@latest frontend -- --template react-ts --eslint --no-immediate --no-interactive
 cd frontend
 npm install
 npm install bootstrap

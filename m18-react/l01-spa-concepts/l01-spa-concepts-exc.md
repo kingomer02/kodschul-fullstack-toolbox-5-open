@@ -5,7 +5,7 @@
 
 ## Vorbereitung
 
-- Ein neues Vite-React-TS-Projekt liegt bereit: `npm create vite@latest sample-react -- --template react-ts`, danach `npm install` im erzeugten Ordner.
+- Ein neues Vite-React-TS-Projekt liegt bereit: `npm create vite@latest sample-react -- --template react-ts --eslint --no-immediate --no-interactive`, danach `npm install` im erzeugten Ordner.
 
 ## Aufgaben
 
