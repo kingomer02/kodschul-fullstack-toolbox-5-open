@@ -15,7 +15,7 @@ Ein lokales `teamboard/`-Repo mit mindestens einem Commit existiert (Modul 2).
 
 > **Warum umbenennen:** Je nach Git-Installation heißt der erste Branch `master` statt `main`. Ohne das Umbenennen bricht der Push ab mit `error: src refspec main does not match any`. Heißt er schon `main`, ändert der Befehl nichts.
 >
-> **Anmeldung beim ersten Push:** Unter Windows öffnet sich meist ein Browserfenster zur GitHub-Anmeldung (Git Credential Manager). Dann braucht ihr keinen Token. Erscheint kein Fenster und Git fragt nach einem Passwort, nehmt den Token wie unten beschrieben.
+> **Anmeldung beim ersten Push:** Unter Windows öffnet sich meist ein Browserfenster zur GitHub-Anmeldung (Git Credential Manager). Dann braucht ihr keinen Token. Erscheint kein Fenster und Git fragt nach `Username` und `Password`: beim Benutzernamen euren GitHub-Namen eingeben, **beim Passwort den Token** wie unten beschrieben (die Eingabe bleibt unsichtbar).
 4. Ladet euch gegenseitig als Collaborator ein: `Settings` → `Collaborators` → `Add people`, GitHub-Benutzername der anderen Person.
 5. Notiere in 1-2 Sätzen, welche Authentifizierungsmethode (Token oder SSH) du verwendet hast.
 
