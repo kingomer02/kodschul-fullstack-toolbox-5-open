@@ -72,7 +72,6 @@ Alle Details: [`00-setup-and-installation.md`](00-setup-and-installation.md)
 ## Zu dieser Fassung
 
 Diese Unterlagen sind eine überarbeitete Fassung des Kursmaterials von
-[Kodschul](https://github.com/kodschul/kodschul-fullstack-toolbox-5-open), erstellt für den
-Durchlauf **webFDT, 21.–25.09.2026 (ETC Wien)**. Jedes Lab wurde vorab ausgeführt und die
-Unterlagen auf den aktuellen Versionsstand gebracht: Node 24 LTS, `actions/checkout@v7`,
-MongoDB 8, `@apollo/server`.
+[Kodschul](https://github.com/kodschul/kodschul-fullstack-toolbox-5-open), erstellt für das
+Training **webFDT** (ETC Wien). Jedes Lab wurde vorab ausgeführt. Versionsstand 11/2026:
+Node 24 LTS, TypeScript 5.9, Express 4, `actions/checkout@v7`, MongoDB 8, `@apollo/server`.

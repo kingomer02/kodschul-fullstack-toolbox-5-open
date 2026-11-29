@@ -8,7 +8,7 @@ Zentrale Checkliste für alles, was vor bzw. während Modul 1-10 installiert und
 | ----------------------- | ------------------------ | --------------------------- | ------------ |
 | VS Code                 | aktuelle stabile Version | `code --version`            | Modul 1      |
 | Git                     | aktuelle stabile Version | `git --version`             | Modul 2      |
-| Node.js (LTS)           | 24.x LTS                 | `node --version`            | Modul 5      |
+| Node.js (LTS)           | 24.x oder 26.x LTS       | `node --version`            | Modul 5      |
 | npm (kommt mit Node.js) | 11.x                     | `npm --version`             | Modul 5      |
 | Docker Desktop          | aktuelle stabile Version | `docker --version`          | Modul 10     |
 | GitHub-Account          | -                        | Login auf github.com prüfen | Modul 3      |
@@ -18,6 +18,16 @@ Zentrale Checkliste für alles, was vor bzw. während Modul 1-10 installiert und
 | Werkzeug | Zweck                  | Verifikationsbefehl |
 | -------- | ---------------------- | ------------------- |
 | WSL 2    | Docker-Desktop-Backend | `wsl --status`      |
+
+## Git einmalig einrichten
+
+Ohne Name und E-Mail bricht der erste Commit ab (`Please tell me who you are`). Einmal pro Rechner:
+
+```bash
+git config --global user.name "Vorname Nachname"   # erscheint in jedem Commit
+git config --global user.email "du@example.com"    # am besten die Adresse eures GitHub-Kontos
+git config --global init.defaultBranch main        # neue Repos starten mit main statt master
+```
 
 ## VS Code-Erweiterungen
 

@@ -10,8 +10,8 @@ npm init -y
 ## Aufgabe 2: Pakete installieren
 
 ```bash
-npm install express
-npm install --save-dev typescript @types/node
+npm install express@4
+npm install --save-dev typescript@5.9 @types/node
 ```
 
 Ausschnitt aus `backend/package.json`:
@@ -19,11 +19,11 @@ Ausschnitt aus `backend/package.json`:
 ```json
 {
   "dependencies": {
-    "express": "^4.19.2"
+    "express": "^4.22.3"
   },
   "devDependencies": {
-    "typescript": "^5.4.0",
-    "@types/node": "^20.11.0"
+    "@types/node": "^24.0.0",
+    "typescript": "5.9"
   }
 }
 ```

@@ -14,10 +14,13 @@ Die CI-Pipeline aus Lab 4.1/4.2 nicht nur einmal grün sehen, sondern bewusst du
 ## Aufgaben
 
 1. Erstelle einen neuen Branch `feature/ci-badge`.
-2. Ändere versehentlich (absichtlich) `"lint": "exit 1"` in `package.json`, committe und pushe. Öffne einen PR und beobachte den roten Check.
-3. Setze das Lint-Skript im selben Branch wieder auf einen erfolgreichen Zustand zurück (z. B. `"echo \"lint ok\""`), committe erneut, push - beobachte den grünen Check.
-4. Ergänze im Root-`README.md` einen Abschnitt "CI Status" mit einer Badge-Zeile: `![CI](https://github.com/<user>/teamboard/actions/workflows/ci.yml/badge.svg)`.
-5. Merge den PR.
+2. Ändere versehentlich (absichtlich) `"lint": "exit 1"` in `package.json`, committe und pushe. Öffne einen PR und beobachte den roten Check. **Sieh dir den Merge-Button an:** Lässt GitHub den Merge trotzdem zu?
+3. Lege eine Regel an, die den Merge bei rotem Check sperrt: `Settings` → `Rules` → `Rulesets` → `New ruleset` → `New branch ruleset`. Name `main schützen`, Enforcement `Active`, Target `Include default branch`, Haken bei **`Require status checks to pass`**, dort den Check `build` hinzufügen, speichern. Zurück zum PR: Der Merge ist jetzt gesperrt.
+
+> **Warum die Regel:** Ein roter Check allein sperrt nichts - GitHub zeigt die Warnung, der Merge-Button bleibt aber aktiv. Erst die Regel macht aus der Ampel eine Schranke. In echten Projekten ist genau das der Sinn der Pipeline.
+4. Setze das Lint-Skript im selben Branch wieder auf einen erfolgreichen Zustand zurück (z. B. `"echo \"lint ok\""`), committe erneut, push - beobachte den grünen Check und den wieder freigegebenen Merge-Button.
+5. Ergänze im Root-`README.md` einen Abschnitt "CI Status" mit einer Badge-Zeile: `![CI](https://github.com/<user>/teamboard/actions/workflows/ci.yml/badge.svg)`.
+6. Merge den PR. Achte auf den Titel des PR: Bei „Squash and Merge“ wird er zur Commit-Nachricht auf `main`.
 
 ## Checkpoint
 

@@ -9,7 +9,25 @@
 
 ## Aufgaben
 
-1. Erzeuge im `backend/`-Ordner eine `tsconfig.json` mit `npx tsc --init` und passe sie gemäß den Beispielwerten an (`target`, `module`, `rootDir`, `outDir`, `strict`).
+1. Erzeuge im `backend/`-Ordner eine `tsconfig.json` mit `npx tsc --init` und sieh dir an, was darin steht. **Ersetze danach den gesamten Inhalt** durch diese Kursvorlage:
+
+   ```json
+   {
+     "compilerOptions": {
+       "target": "ES2022",
+       "module": "commonjs",
+       "rootDir": "src",
+       "outDir": "dist",
+       "strict": true,
+       "esModuleInterop": true,
+       "skipLibCheck": true,
+       "lib": ["ES2022"]
+     },
+     "include": ["src/**/*"]
+   }
+   ```
+
+> **Warum ersetzen statt anpassen:** `tsc --init` erzeugt eine allgemeine Vorlage mit Optionen wie `verbatimModuleSyntax` und `types: []`. Passt man darin nur `target`, `module`, `rootDir` und `outDir` an, läuft dieses Lab noch durch - ab Modul 14 scheitert dann aber `import express from "express"` (`error TS1259`). `"lib": ["ES2022"]` lässt die Browser-Typen weg: Ein Node-Backend braucht sie nicht, und in Lab 8.1 würde eure Klasse `Notification` sonst mit dem gleichnamigen Browser-Typ kollidieren (`TS2300: Duplicate identifier`).
 2. Lege `backend/src/index.ts` mit einer einzeiligen `console.log("TeamBoard backend starting...")` an.
 3. Ergänze in `backend/package.json` die Skripte `build` (`tsc`) und `start` (`node dist/index.js`).
 4. Führe `npm run build` und danach `npm run start` aus und prüfe die Ausgabe.

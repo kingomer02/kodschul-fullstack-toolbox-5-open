@@ -2,6 +2,8 @@
 
 ## Aufgabe 1: `tsconfig.json`
 
+Nach `npx tsc --init` den gesamten Inhalt durch diese Fassung ersetzen:
+
 ```json
 {
   "compilerOptions": {
@@ -11,7 +13,8 @@
     "outDir": "dist",
     "strict": true,
     "esModuleInterop": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "lib": ["ES2022"]
   },
   "include": ["src/**/*"]
 }
