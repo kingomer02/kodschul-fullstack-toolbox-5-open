@@ -15,14 +15,14 @@ Der Merge-Button bleibt trotz rotem Check aktiv - GitHub warnt nur.
 
 ## Aufgabe 3: Merge-Regel
 
-`Settings` → `Rules` → `Rulesets` → `New ruleset` → `New branch ruleset`:
+`Settings` → `Rulesets` → `New ruleset` → `New branch ruleset`:
 
 | Feld | Wert |
 |---|---|
 | Ruleset Name | `main schützen` |
-| Enforcement status | `Active` |
-| Target branches | `Include default branch` |
-| Regel | `Require status checks to pass` → Check `build` hinzufügen |
+| Enforcement status | `Active` (Voreinstellung ist `Disabled`) |
+| Target branches | `Add target` → `Include default branch` |
+| Regel | `Require status checks to pass` → `Add checks` → `build` |
 
 Danach zeigt der PR den Merge als gesperrt, solange der Check rot ist.
 
@@ -53,6 +53,16 @@ git push
 ```
 
 Auf GitHub: PR mergen ("Squash and Merge"). Der Titel des PR wird dabei zur Commit-Nachricht auf `main`.
+
+## Aufgabe 7: Regel ausschalten
+
+`Settings` → `Rulesets` → `main schützen` → `Enforcement status` auf `Disabled`. Sonst wird jeder direkte Push auf `main` abgelehnt:
+
+```text
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: - Required status check "build" is expected.
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+```
 
 ## Grenzen
 

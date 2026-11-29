@@ -12,9 +12,11 @@ Ein GitHub-Repo mit gepushtem `main`-Branch existiert (Lab 3.1).
 ## Aufgaben
 
 1. Lege lokal einen Branch `feature/setup` an.
-2. Ändere im Branch eine Kleinigkeit (z. B. einen Kommentar in `index.html` oder `README.md`) und committe die Änderung.
+2. Ändere im Branch eine Zeile in `README-draft.md` und committe die Änderung.
 3. Wechsle zurück auf `main` und ändere dort bewusst dieselbe Zeile anders, committe erneut.
-4. Versuche `feature/setup` in `main` zu mergen, löse den entstehenden Konflikt und schließe den Merge ab.
+4. Versuche `feature/setup` in `main` zu mergen, löse den entstehenden Konflikt und schließe den Merge mit `git commit --no-edit` ab.
+
+> **Warum `--no-edit`:** Ein einfaches `git commit` öffnet nach einem Merge einen Editor für die Nachricht - ohne eigene Einstellung ist das meist `vim`. Wer dort landet: `Esc`, dann `:wq` und Enter. `--no-edit` übernimmt die vorgeschlagene Nachricht `Merge branch 'feature/setup'` direkt.
 
 ## Checkpoint
 

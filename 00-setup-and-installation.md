@@ -21,12 +21,13 @@ Zentrale Checkliste für alles, was vor bzw. während Modul 1-10 installiert und
 
 ## Git einmalig einrichten
 
-Ohne Name und E-Mail bricht der erste Commit ab (`Please tell me who you are`). Einmal pro Rechner:
+Ohne Name und E-Mail bricht der erste Commit ab (`Please tell me who you are`) - oder Git setzt beides aus Benutzer- und Rechnernamen zusammen, und genau so erscheint es später auf GitHub. Einmal pro Rechner:
 
 ```bash
 git config --global user.name "Vorname Nachname"   # erscheint in jedem Commit
 git config --global user.email "du@example.com"    # am besten die Adresse eures GitHub-Kontos
 git config --global init.defaultBranch main        # neue Repos starten mit main statt master
+git config --global core.editor "code --wait"      # Commit-Nachrichten in VS Code statt im Terminal-Editor vim
 ```
 
 ## VS Code-Erweiterungen

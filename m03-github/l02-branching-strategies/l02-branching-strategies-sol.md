@@ -4,8 +4,8 @@
 
 ```bash
 git checkout -b feature/setup
-# Kommentar in README.md ändern
-git add README.md
+# eine Zeile in README-draft.md ändern
+git add README-draft.md
 git commit -m "docs: update project note on feature branch"
 ```
 
@@ -14,7 +14,7 @@ git commit -m "docs: update project note on feature branch"
 ```bash
 git checkout main
 # dieselbe Zeile anders ändern
-git add README.md
+git add README-draft.md
 git commit -m "docs: update project note on main"
 ```
 
@@ -37,8 +37,9 @@ Text-Version von feature/setup
 Die Markierungen entfernen, die gewünschte Version behalten oder kombinieren, dann:
 
 ```bash
-git add README.md
-git commit
+git add README-draft.md
+git commit --no-edit
+git log --oneline --graph   # zeigt beide Stränge und den Merge-Commit
 ```
 
 ## Grenzen
