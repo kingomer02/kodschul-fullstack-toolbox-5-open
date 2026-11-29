@@ -33,7 +33,7 @@ console.log(countByStatus(sampleTickets));
 ```bash
 npm run build
 npm start
-# { 'To Do': 1, 'In Progress': 1, 'Done': 1 }
+# { 'To Do': 1, 'In Progress': 1, Done: 1 }
 ```
 
 ## Grenzen

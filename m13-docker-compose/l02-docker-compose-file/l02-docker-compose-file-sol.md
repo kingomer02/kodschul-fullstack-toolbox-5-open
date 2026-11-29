@@ -25,16 +25,16 @@ volumes:
 
 ```bash
 docker compose up -d
-docker compose ps
-# NAME               STATUS
-# teamboard-backend-1   running
-# teamboard-mongo-1     running
+docker compose ps -a
+# SERVICE   STATUS
+# backend   Exited (0)
+# mongo     Up
 ```
 
 ## Aufgabe 5: Erreichbarkeit prüfen
 
 ```bash
-docker compose exec backend sh -c "apk add --no-cache bind-tools && nslookup mongo"
+docker compose run --rm backend sh -c "nslookup mongo"
 # Name: mongo
 # Address: 172.x.x.x
 ```

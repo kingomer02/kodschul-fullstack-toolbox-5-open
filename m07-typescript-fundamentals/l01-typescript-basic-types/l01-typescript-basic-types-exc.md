@@ -9,7 +9,10 @@ Ein lauffähiges TypeScript-Setup (`tsconfig.json`, Lab 6.2) existiert.
 
 ## Aufgaben
 
-1. Lege `basics.ts` an und deklariere je eine Variable für `string`, `number`, `boolean` und ein `string[]`, jeweils ohne explizite Typangabe (Inference nutzen).
+> **Warum außerhalb von `src/`:** Diese Übungsdatei enthält absichtlich Fehler. Läge sie in `src/`, würde `npm run build` sie mitbauen und abbrechen.
+
+
+1. Lege `basics.ts` im Ordner `backend/` an (nicht in `backend/src/`) und deklariere je eine Variable für `string`, `number`, `boolean` und ein `string[]`, jeweils ohne explizite Typangabe (Inference nutzen).
 2. Weise einer der Variablen absichtlich einen falschen Typ zu und beobachte den Kompilierfehler mit `npx tsc basics.ts --noEmit`.
 3. Korrigiere den Fehler.
 4. Deklariere eine Variable vom Typ `unknown`, weise ihr einen String zu und versuche, direkt `.toUpperCase()` darauf aufzurufen - beobachte den Fehler und löse ihn mit einer `typeof`-Prüfung.

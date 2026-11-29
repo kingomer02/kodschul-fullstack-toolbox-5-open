@@ -9,9 +9,9 @@ Ein lauffähiges TypeScript-Setup existiert (Modul 6).
 
 ## Aufgaben
 
-1. Schreibe eine Klasse `Notification` mit Konstruktor-Parameter `message: string` und einer Methode `send(): string`, die die Nachricht zurückgibt.
+1. Lege `backend/src/notification.ts` an und schreibe darin eine Klasse `Notification` mit Konstruktor-Parameter `message: string` und einer Methode `send(): string`, die die Nachricht zurückgibt.
 
-> **Achtung:** `class Notification` kollidiert mit dem gleichnamigen Browser-Typ und bricht mit `TS2300: Duplicate identifier 'Notification'` ab, sobald die DOM-Typen geladen sind. Setzt in der `tsconfig.json` unter `compilerOptions` **`"lib": ["ES2022"]`** - damit werden die DOM-Typen nicht eingebunden. Wer die DOM-Typen braucht, benennt die Klasse um, z. B. in `AppNotification`.
+> **Achtung:** `class Notification` kollidiert mit dem gleichnamigen Browser-Typ und bricht mit `TS2300: Duplicate identifier 'Notification'` ab, sobald die DOM-Typen geladen sind. Die `tsconfig.json` aus Lab 6.2 enthält dafür bereits **`"lib": ["ES2022"]`** - die DOM-Typen werden nicht eingebunden. Deshalb die Datei in `src/` anlegen und mit `npx tsc --noEmit` (ohne Dateinamen) prüfen: Wer `npx tsc notification.ts` aufruft, umgeht die `tsconfig.json` und bekommt den Fehler trotzdem.
 2. Leite `EmailNotification extends Notification` ab, die zusätzlich einen `recipient: string` im Konstruktor entgegennimmt.
 3. Überschreibe `send()` in `EmailNotification` so, dass sie `super.send()` nutzt und den Empfänger ergänzt.
 4. Instanziiere beide Klassen und rufe jeweils `send()` auf.

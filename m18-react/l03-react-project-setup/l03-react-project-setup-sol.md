@@ -14,6 +14,7 @@ npm create vite@latest frontend -- --template react-ts
 cd frontend
 npm install
 npm install bootstrap
+npm install -D sass-embedded   # nötig für main.scss
 ```
 
 ## Aufgabe 3: Styles übernehmen

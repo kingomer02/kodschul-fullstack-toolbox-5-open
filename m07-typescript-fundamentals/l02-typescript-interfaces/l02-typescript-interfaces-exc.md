@@ -9,7 +9,7 @@ Ein lauffähiges TypeScript-Setup existiert (Modul 6).
 
 ## Aufgaben
 
-1. Definiere ein `interface Person` mit `name: string`, `age: number` und optionalem `email?: string`.
+1. Lege `people.ts` im Ordner `backend/` an (wie `basics.ts` in Lab 7.1, nicht in `src/`) und definiere darin ein `interface Person` mit `name: string`, `age: number` und optionalem `email?: string`.
 2. Lege zwei Objekte vom Typ `Person` an: eines mit, eines ohne `email`.
 3. Lege absichtlich ein drittes, unvollständiges Objekt an (z. B. ohne `age`) und beobachte den Kompilierfehler.
 4. Ergänze eine Funktion `greet(person: Person): string`, die einen Begrüßungstext zurückgibt, und rufe sie mit beiden gültigen Objekten auf.

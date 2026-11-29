@@ -37,7 +37,7 @@ const ticket2: Ticket = {
 
 ```ts
 const invalidTicket: Ticket = { ...ticket1, status: "Todo" };
-// Fehler: Type '"Todo"' is not assignable to type '"To Do" | "In Progress" | "Done"'.
+// Fehler: Type '"Todo"' is not assignable to type '"To Do" | "In Progress" | "Done"'. Did you mean '"To Do"'?
 ```
 
 Korrektur: `status: "To Do"` (exakte Schreibweise gemäß Contract).

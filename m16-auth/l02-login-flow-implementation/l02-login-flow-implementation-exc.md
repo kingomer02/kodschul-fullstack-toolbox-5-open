@@ -17,6 +17,10 @@
 6. Ergänze `JWT_SECRET` als Umgebungsvariable in `docker-compose.yml` beim `backend`-Service.
 7. Teste `POST /auth/register` und `POST /auth/login` mit `curl`; teste zusätzlich ein Login mit falschem Passwort (`401`).
 
+> **Gut zu wissen:** Die Nutzer liegen nur im Arbeitsspeicher. Nach jedem Neustart des Backends (auch nach `docker compose up -d --build`) ist die Registrierung weg - einfach neu registrieren. Die Tickets in MongoDB bleiben erhalten.
+>
+> Beim Installieren von `bcrypt` meldet npm eventuell `npm warn install-scripts ...`. Die Warnung ist harmlos: `bcrypt` bringt fertig gebaute Dateien mit und funktioniert trotzdem, auch im Container.
+
 ## Checkpoint
 
 - `POST /auth/register` liefert `201` mit dem Nutzernamen.

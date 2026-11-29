@@ -5,14 +5,14 @@
 ```bash
 docker compose down -v
 docker compose up -d --build
-docker compose ps
-# backend   running
-# mongo     running
+docker compose ps -a
+# backend   Exited (0)
+# mongo     Up
 docker compose logs backend
 # Vorher: To Do
 # Nach 1. Aufruf: In Progress
 # Nach 2. Aufruf: Done
-docker compose exec backend sh -c "apk add --no-cache bind-tools && nslookup mongo"
+docker compose run --rm backend sh -c "nslookup mongo"
 docker compose down
 ```
 

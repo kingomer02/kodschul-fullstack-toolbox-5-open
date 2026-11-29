@@ -26,7 +26,7 @@ priority = 2;
 
 ```ts
 let unknownValue: unknown = "hallo";
-unknownValue.toUpperCase(); // Fehler: Object is of type 'unknown'
+unknownValue.toUpperCase(); // Fehler: Property 'toUpperCase' does not exist on type 'unknown'
 
 if (typeof unknownValue === "string") {
   unknownValue.toUpperCase(); // erlaubt, da hier als string verengt

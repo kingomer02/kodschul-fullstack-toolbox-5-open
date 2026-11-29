@@ -12,8 +12,10 @@
 1. Lege im Projekt-Root eine `docker-compose.yml` mit zwei Services an: `backend` (per `build: ./backend`) und `mongo` (Image `mongo:8`).
 2. Ergänze bei `backend` eine Umgebungsvariable `MONGO_URL: mongodb://mongo:27017/teamboard` sowie `depends_on: [mongo]`.
 3. Ergänze bei `mongo` ein benanntes Volume `mongo-data:/data/db` und deklariere `mongo-data` im `volumes:`-Abschnitt.
-4. Starte alles im Hintergrund: `docker compose up -d`, prüfe mit `docker compose ps`, dass beide Services laufen.
-5. Prüfe die Netzwerk-Erreichbarkeit von `mongo` aus dem `backend`-Container heraus (z. B. per `nslookup` oder `ping`, ggf. vorher passendes Tool im Container nachinstallieren).
+4. Starte alles im Hintergrund: `docker compose up -d`, prüfe mit `docker compose ps -a` den Zustand beider Services (siehe Checkpoint).
+5. Prüfe die Netzwerk-Erreichbarkeit von `mongo` aus dem Backend heraus: `docker compose run --rm backend sh -c "nslookup mongo"`.
+
+> **Warum `run` statt `exec`:** `exec` braucht einen laufenden Container - `backend` ist zu diesem Zeitpunkt aber schon beendet (siehe Checkpoint), `exec` meldet dann `service "backend" is not running`. `run --rm` startet einen frischen Container im selben Netzwerk und räumt ihn danach weg.
 6. Fahre alles wieder herunter: `docker compose down`. Committe `docker-compose.yml`.
 
 ## Checkpoint
@@ -29,4 +31,4 @@
 
 ## Fallback
 
-Falls `mongo:8` nicht startet (z. B. wegen zu wenig RAM in der Docker-Umgebung): versuchsweise `mongo:8` verwenden - das Verhalten für diese Übung (Erreichbarkeit, Volume) bleibt gleich.
+Falls `mongo:8` nicht startet (z. B. wegen zu wenig RAM in der Docker-Umgebung): versuchsweise `mongo:7` verwenden - das Verhalten für diese Übung (Erreichbarkeit, Volume) bleibt gleich.
