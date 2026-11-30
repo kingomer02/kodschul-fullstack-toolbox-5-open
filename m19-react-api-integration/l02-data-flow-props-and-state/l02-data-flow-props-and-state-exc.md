@@ -13,7 +13,7 @@
 2. Baue neu und starte: `docker compose up -d --build`.
 3. Erstelle `frontend/src/components/LoginForm.tsx` mit zwei kontrollierten Eingabefeldern (`username`, `password`) und einem `onLoggedIn`-Callback.
 4. Baue `App.tsx` so um, dass ohne Token nur `LoginForm` angezeigt wird und nach erfolgreichem Login per `useEffect` echte Tickets von `GET /tickets` (mit `Authorization`-Header) geladen werden.
-5. Filtere die geladenen Tickets nach `status` und übergib sie an die passenden `Column`-Komponenten.
+5. Stelle `Column` von `initialTickets` mit eigenem `useState` auf eine Prop `tickets` um (siehe Theorieteil) und übergib die nach `status` gefilterten Tickets an die passenden `Column`-Komponenten.
 6. Registriere (falls noch nicht geschehen) einen Testnutzer über `curl` gegen `/auth/register`, logge dich dann über das React-Formular ein.
 7. Bestätige, dass das Board echte, zuvor über `curl` angelegte Tickets anzeigt.
 

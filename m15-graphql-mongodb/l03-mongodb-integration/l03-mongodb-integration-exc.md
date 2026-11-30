@@ -13,7 +13,7 @@
 
 1. Installiere im `backend/`-Ordner `mongodb`, `@apollo/server`, `@as-integrations/express4`, `graphql` und `graphql-tag`.
 2. Stelle `TicketRepository` auf eine echte MongoDB-Collection um (`connect`, `add`, `findById`, `getAll` als `async`-Methoden, siehe Theorieteil).
-3. Passe alle Aufrufstellen in `index.ts` an, damit sie die neuen `async`-Methoden korrekt mit `await` verwenden (inkl. der Routen aus Modul 14).
+3. Stelle `TicketService` auf `async`/`await` um (Änderungen per `update` speichern) und passe alle Aufrufstellen in `index.ts` an (inkl. der Routen aus Modul 14). Verbindung, Beispieldaten und `app.listen` wandern in eine Funktion `start()`.
 4. Erstelle `backend/src/graphql/schema.ts` mit `typeDefs` (Typ `Ticket`, Query `tickets`, Mutation `createTicket`) und passenden Resolvern.
 5. Hänge einen Apollo-Server unter `/graphql` in die bestehende Express-App aus Modul 14 ein.
 6. Starte alles über `docker compose up -d --build` und teste im GraphQL-Playground (`http://localhost:3000/graphql`) die `tickets`-Query und die `createTicket`-Mutation.

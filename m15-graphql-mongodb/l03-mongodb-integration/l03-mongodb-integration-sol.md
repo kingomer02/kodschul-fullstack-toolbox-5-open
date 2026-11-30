@@ -11,38 +11,39 @@ npm install mongodb @apollo/server @as-integrations/express4 graphql graphql-tag
 
 Siehe vollständigen Code im Theorieteil (Lab 15.3, Abschnitt "MongoDB-Treiber einbinden").
 
-## Aufgabe 3: Routen anpassen
+## Aufgabe 3: Service und Routen anpassen
+
+`TicketService` mit `async`/`await` und `update` sowie die vollständige `index.ts` mit `start()` stehen im Theorieteil. Die wichtigsten Stellen:
 
 ```ts
-// backend/src/index.ts (Ausschnitt, Ergänzung um await)
+// backend/src/index.ts (Ausschnitt)
 app.get("/tickets", async (req, res) => {
   res.status(200).json(await repository.getAll());
 });
 
-app.get("/tickets/:id", async (req, res) => {
-  const ticket = await repository.findById(req.params.id);
+app.patch("/tickets/:id/status", async (req, res) => {
+  const ticket = await service.moveToNextStatus(req.params.id);
   if (!ticket) return res.status(404).json({ error: "ticket not found" });
   res.status(200).json(ticket);
 });
+```
 
-app.post("/tickets", async (req, res) => {
-  const { title, description, assignee } = req.body;
-  if (!title) return res.status(400).json({ error: "title is required" });
-  const ticket = {
-    id: `t-${Date.now()}`,
-    title,
-    description: description ?? "",
-    assignee: assignee ?? "",
-    status: "To Do" as const,
-  };
-  await repository.add(ticket);
-  res.status(201).json(ticket);
-});
+Erwartete Logs nach `docker compose up -d --build`:
+
+```text
+Connected to MongoDB
+Seeded sample tickets
+TeamBoard backend listening on port 3000 (REST + /graphql)
 ```
 
 ## Aufgabe 4-5: GraphQL-Schema und Einhängen
 
-Siehe vollständigen Code im Theorieteil (Abschnitte "GraphQL-Schema für Tickets" und die Ergänzung in `index.ts`).
+Siehe vollständigen Code im Theorieteil (Abschnitte "GraphQL-Schema für Tickets" und `index.ts`). Eingehängt wird mit:
+
+```ts
+await apolloServer.start();
+app.use("/graphql", expressMiddleware(apolloServer));
+```
 
 ## Aufgabe 6: Testen im Playground
 
@@ -68,6 +69,7 @@ mutation {
 ```bash
 docker compose restart backend
 # erneute tickets-Query zeigt weiterhin alle Tickets, inkl. des per GraphQL angelegten
+# im Log fehlt jetzt "Seeded sample tickets" - die Collection ist nicht mehr leer
 ```
 
 ## Aufgabe 8: Commit
