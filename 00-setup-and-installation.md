@@ -19,6 +19,25 @@ Zentrale Checkliste für alles, was vor bzw. während Modul 1-10 installiert und
 | -------- | ---------------------- | ------------------- |
 | WSL 2    | Docker-Desktop-Backend | `wsl --status`      |
 
+## Wo es die Werkzeuge gibt
+
+Jeweils von der offiziellen Seite laden und mit den vorgeschlagenen Einstellungen installieren. Auf Firmenrechnern sind dafür meist Administratorrechte nötig - in dem Fall die eigene IT vor Kursbeginn ansprechen.
+
+| Werkzeug | Download | Hinweis |
+| --- | --- | --- |
+| VS Code | https://code.visualstudio.com/download | Windows: Option „Zu PATH hinzufügen“ aktiviert lassen |
+| Git | https://git-scm.com/downloads | Windows: als Editor „Visual Studio Code“, als Standard-Branch „main“ wählen. macOS: `xcode-select --install` |
+| Node.js | https://nodejs.org/en/download | LTS-Version, npm ist enthalten |
+| Docker Desktop | https://www.docker.com/products/docker-desktop/ | Windows: vorher WSL 2 einrichten (PowerShell als Administrator: `wsl --install`, danach Neustart) |
+
+Unter Windows geht es alternativ mit einem Befehl in PowerShell:
+
+```powershell
+winget install Git.Git OpenJS.NodeJS.LTS Microsoft.VisualStudioCode Docker.DockerDesktop
+```
+
+> Nach jeder Installation VS Code und alle Terminals schließen und neu öffnen. Erst dann finden sie die neuen Programme - sonst erscheint weiterhin „wird nicht erkannt“ bzw. „command not found“.
+
 ## Git einmalig einrichten
 
 Ohne Name und E-Mail bricht der erste Commit ab (`Please tell me who you are`) - oder Git setzt beides aus Benutzer- und Rechnernamen zusammen, und genau so erscheint es später auf GitHub. Einmal pro Rechner:
